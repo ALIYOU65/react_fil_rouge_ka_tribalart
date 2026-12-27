@@ -18,7 +18,7 @@ import Apropos from './pages/Apropos';
 import PageCommandes from './pages/PageCommandes';
 import PageLigneCommandes from './pages/PageLigneCommandes';
 import PagePaniers from './pages/PagePaniers';
-import Panier from './pages/Panier';
+import Panier from './pages/panier';
 import Success from './pages/Success';
 import { PanierProvider } from './contexts/PanierContext'; 
 import { AuthProvider } from './contexts/AuthContext';
