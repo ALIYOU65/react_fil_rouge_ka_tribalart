@@ -15,8 +15,8 @@ const FormulaireModificationArticle = ({ article, onFormSubmit }) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const categoriesRes = await axios.get('http://localhost:3000/api/categories/all');
-        const imagesRes = await axios.get('http://localhost:3000/api/images/all');
+        const categoriesRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/categories/all`);
+        const imagesRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/images/all`);
         setAllCategories(categoriesRes.data);
         setAllImages(imagesRes.data);
       } catch (error) {
@@ -41,7 +41,7 @@ const FormulaireModificationArticle = ({ article, onFormSubmit }) => {
     };
 
     try {
-      await axios.put(`http://localhost:3000/api/articles/${article._id}`, articleModifie);
+      await axios.put(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/${article._id}`, articleModifie);
       setMessage('Article mis à jour avec succès !');
       onFormSubmit();
     } catch (error) {

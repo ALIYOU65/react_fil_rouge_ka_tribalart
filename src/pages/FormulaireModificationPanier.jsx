@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
 
-const API_URL = 'http://localhost:3000/api/paniers';
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/paniers`;
 
 export default function FormulaireModificationPanier({ panier, onFormSubmit, onCancel }) {
   const [formData, setFormData] = useState({
@@ -33,10 +33,10 @@ export default function FormulaireModificationPanier({ panier, onFormSubmit, onC
         return;
       }
       try {
-        const usersRes = await axios.get('http://localhost:3000/api/users/all', {
+        const usersRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/users/all`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
-        const articlesRes = await axios.get('http://localhost:3000/api/articles/all', {
+        const articlesRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/all`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         setAllUsers(usersRes.data);

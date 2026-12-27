@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { usePanier } from '../contexts/PanierContext';
 import { useNavigate } from 'react-router-dom';
 
-const API_URL = 'http://localhost:3000/api/paniers';
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/paniers`;
 
 export default function Panier() {
   const [panier, setPanier] = useState(null);
@@ -106,7 +106,7 @@ export default function Panier() {
         }));
 
       const response = await axios.post(
-        "http://localhost:3000/api/payment/checkout",
+        `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/payment/checkout`,
         { articles: articlesToSend },
         { headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` } }
       );

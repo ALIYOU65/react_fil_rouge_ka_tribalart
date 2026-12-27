@@ -18,8 +18,8 @@ const FormulaireArticle = ({ onFormSubmit }) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const categoriesRes = await axios.get('http://localhost:3000/api/categories/all');
-        const imagesRes = await axios.get('http://localhost:3000/api/images/all');
+        const categoriesRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/categories/all`);
+        const imagesRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/images/all`);
         setAllCategories(categoriesRes.data);
         setAllImages(imagesRes.data);
       } catch (error) {
@@ -49,7 +49,7 @@ const FormulaireArticle = ({ onFormSubmit }) => {
     };
 
     try {
-      await axios.post('http://localhost:3000/api/articles/new', newArticle, {
+      await axios.post(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/new`, newArticle, {
         headers: {
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
 
-const API_URL = 'http://localhost:3000/api/commandes';
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/commandes`;
 
 export default function FormulaireCommande({ onFormSubmit }) {
   const { token } = useAuth();
@@ -32,11 +32,11 @@ export default function FormulaireCommande({ onFormSubmit }) {
         };
 
         const usersRes = await axios.get(
-          'http://localhost:3000/api/users/all',
+          `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/users/all`,
           config
         );
         const paniersRes = await axios.get(
-          'http://localhost:3000/api/paniers/all',
+          `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/paniers/all`,
           config
         );
 

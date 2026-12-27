@@ -7,7 +7,7 @@ const ListeImages = ({ rafraichirListe, onEditer, onImageSupprimee }) => {
 
   const fetchImages = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/api/images/all');
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/images/all`);
       setImages(response.data);
       setMessage('');
     } catch (error) {
@@ -23,7 +23,7 @@ const ListeImages = ({ rafraichirListe, onEditer, onImageSupprimee }) => {
   const handleDeleteIndividual = async (imageId, docId) => {
     setMessage('');
     try {
-      await axios.delete(`http://localhost:3000/api/images/${docId}/${imageId}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/images/${docId}/${imageId}`);
       setMessage("Image individuelle supprimée avec succès !");
       if (onImageSupprimee) {
         onImageSupprimee();
@@ -36,7 +36,7 @@ const ListeImages = ({ rafraichirListe, onEditer, onImageSupprimee }) => {
 
   const handleDelete = async (imageId) => {
     try {
-      await axios.delete(`http://localhost:3000/api/images/${imageId}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/images/${imageId}`);
       setMessage("Document d'image supprimé avec succès !");
       if (onImageSupprimee) {
         onImageSupprimee();

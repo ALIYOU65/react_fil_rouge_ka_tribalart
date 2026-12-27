@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
 import { usePanier } from '../contexts/PanierContext';
 
-const API_URL = 'http://localhost:3000/api/paniers';
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/paniers`;
 
 export default function FormulairePanier({ onFormSubmit }) {
 const [formData, setFormData] = useState({
@@ -27,12 +27,12 @@ return;
 }
 
 try {
-const usersRes = await axios.get('http://localhost:3000/api/users/all', {
+const usersRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/users/all`, {
 headers: {
 'Authorization': `Bearer ${token}`
 }
  });
- const articlesRes = await axios.get('http://localhost:3000/api/articles/all', {
+ const articlesRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/all`, {
  headers: {
  'Authorization': `Bearer ${token}`
  }

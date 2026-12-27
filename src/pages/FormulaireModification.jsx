@@ -40,7 +40,7 @@ const FormulaireModification = ({ image, onFormSubmit }) => {
     });
 
     try {
-      await axios.put(`http://localhost:3000/api/images/${image._id}`, formData, {
+      await axios.put(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/images/${image._id}`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

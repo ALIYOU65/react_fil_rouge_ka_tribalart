@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { usePanier } from '../contexts/PanierContext';
 import { useNavigate } from 'react-router-dom';
 
-const API_URL = 'http://localhost:3000/api/paniers';
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/paniers`;
 
 export default function Success() {
   const { token } = useAuth();

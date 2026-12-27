@@ -8,7 +8,7 @@ export default function ListeCategories({ onEditer, onCategorieSupprimee, rafrai
 
   const recupererCategories = () => {
     axios
-      .get('http://localhost:3000/api/categories/all')
+      .get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/categories/all`)
       .then((res) => {
         setCategories(res.data);
         setChargement(false);
@@ -26,7 +26,7 @@ export default function ListeCategories({ onEditer, onCategorieSupprimee, rafrai
   const gererSuppression = (idCategorie) => {
     if (window.confirm('Êtes-vous sûr de vouloir supprimer cette catégorie ?')) {
       axios
-        .delete(`http://localhost:3000/api/categories/${idCategorie}`)
+        .delete(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/categories/${idCategorie}`)
         .then(() => {
           console.log('Catégorie supprimée avec succès.');
           if (onCategorieSupprimee) {

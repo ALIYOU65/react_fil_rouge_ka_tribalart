@@ -30,8 +30,8 @@ export default function FormulaireCategorie({ categorieAEditer, onFormSubmit }) 
     const estEnEdition = !!categorieAEditer;
 
     const url = estEnEdition
-      ? `http://localhost:3000/api/categories/${categorieAEditer._id}`
-      : 'http://localhost:3000/api/categories/new';
+      ? `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/categories/${categorieAEditer._id}`
+      : `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/categories/new`;
 
     const methode = estEnEdition ? 'put' : 'post';
 

@@ -14,7 +14,7 @@ const ListeArticles = ({ rafraichirListe, onEditer, onArticleSupprimee }) => {
 
   const fetchArticles = async () => {
     try {
-      const response = await axios.get('http://localhost:3000/api/articles/all');
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/all`);
       setArticles(response.data);
       setMessage('');
     } catch (error) {
@@ -37,7 +37,7 @@ const ListeArticles = ({ rafraichirListe, onEditer, onArticleSupprimee }) => {
     const confirmDelete = window.confirm("Êtes-vous sûr de vouloir supprimer cet article ?");
     if (confirmDelete) {
         try {
-            await axios.delete(`http://localhost:3000/api/articles/${articleId}`, {
+            await axios.delete(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/${articleId}`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }

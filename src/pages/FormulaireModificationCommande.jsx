@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api/commandes';
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/commandes`;
 
 export default function FormulaireModificationCommande({ commande, onFormSubmit, onCancel }) {
     const [formData, setFormData] = useState({
@@ -20,8 +20,8 @@ export default function FormulaireModificationCommande({ commande, onFormSubmit,
     useEffect(() => {
       const fetchData = async () => {
         try {
-          const usersRes = await axios.get('http://localhost:3000/api/users/all');
-          const paniersRes = await axios.get('http://localhost:3000/api/paniers/all');
+          const usersRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/users/all`);
+          const paniersRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/paniers/all`);
           setAllUsers(usersRes.data);
           setAllPaniers(paniersRes.data);
         } catch (error) {

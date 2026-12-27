@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000/api/ligneCommandes';
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/ligneCommandes`;
 
 export default function FormulaireLigneCommande({ onFormSubmit }) {
     const [formData, setFormData] = useState({
@@ -18,8 +18,8 @@ export default function FormulaireLigneCommande({ onFormSubmit }) {
     useEffect(() => {
       const fetchData = async () => {
         try {
-          const articlesRes = await axios.get('http://localhost:3000/api/articles/all');
-          const commandesRes = await axios.get('http://localhost:3000/api/commandes/all');
+          const articlesRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/all`);
+          const commandesRes = await axios.get(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/commandes/all`);
           setAllArticles(articlesRes.data);
           setAllCommandes(commandesRes.data);
         } catch (error) {

@@ -28,8 +28,8 @@ export default function PageCatalogue() {
       try {
         setLoading(true);
         const url = categorie
-          ? `http://localhost:3000/api/articles/by-category?nom=${categorie}`
-          : 'http://localhost:3000/api/articles/all';
+          ? `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/by-category?nom=${categorie}`
+          : `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/articles/all`;
         const response = await axios.get(url);
         setArticles(response.data);
       } catch (error) {
