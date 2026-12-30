@@ -38,8 +38,8 @@ export default function Login() {
   };
 
   return (
-    <div className="container d-flex justify-content-center align-items-center min-vh-100 px-3 py-4">
-      <div className="card p-4 shadow-sm w-100" style={{ maxWidth: '400px' }}>
+    <div className="container d-flex justify-content-center align-items-start align-items-md-center py-4 py-md-5 px-3">
+      <div className="card p-4 shadow-sm w-100 my-2 my-md-4" style={{ maxWidth: '400px' }}>
         <h2 className="card-title text-center mb-4">Se connecter</h2>
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
@@ -69,6 +69,7 @@ export default function Login() {
     </div>
   );
 }
+
 
 
 

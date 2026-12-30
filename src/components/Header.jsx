@@ -4,24 +4,31 @@ import { useAuth } from '../contexts/AuthContext';
 import { usePanier } from '../contexts/PanierContext';
 
 export default function Header() {
-  const { token, userRole, userPrenom } = useAuth();
+  const { token, userRole } = useAuth();
   const { nombreArticles } = usePanier();
   const navigate = useNavigate();
 
   const isLoggedIn = !!token;
   const isAdmin = userRole === 'ADMIN';
 
+  const [isNavOpen, setIsNavOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
+  const closeMenus = () => {
+    setIsNavOpen(false);
+    setIsProfileMenuOpen(false);
+  };
+
   const toggleProfileMenu = (e) => {
     e.preventDefault();
-    setIsProfileMenuOpen(!isProfileMenuOpen);
+    setIsProfileMenuOpen((prev) => !prev);
   };
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const trimmed = searchTerm.trim();
+    closeMenus();
     if (trimmed) {
       navigate(`/catalogue?search=${encodeURIComponent(trimmed)}`);
     } else {
@@ -30,13 +37,7 @@ export default function Header() {
   };
 
   return (
-    <header
-      style={{
-        width: "100%",
-        margin: 0,
-        padding: 0,
-      }}
-    >
+    <header style={{ width: "100%", margin: 0, padding: 0 }}>
       <nav
         className="navbar navbar-expand-lg"
         style={{
@@ -55,26 +56,30 @@ export default function Header() {
             padding: "0 10px",
           }}
         >
-          <img
-            src="/images/Logo1.png"
-            alt="Logo"
-            width="80"
-            style={{ margin: "10px 0" }}
-          />
+          <Link to="/" onClick={closeMenus}>
+            <img
+              src="/images/Logo1.png"
+              alt="Logo"
+              width="80"
+              style={{ margin: "10px 0" }}
+            />
+          </Link>
 
           <button
             className="navbar-toggler"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
             aria-controls="navbarSupportedContent"
-            aria-expanded="false"
+            aria-expanded={isNavOpen}
             aria-label="Toggle navigation"
+            onClick={() => setIsNavOpen((prev) => !prev)}
           >
             <span className="navbar-toggler-icon"></span>
           </button>
 
-          <div className="collapse navbar-collapse" id="navbarSupportedContent">
+          <div
+            className={`collapse navbar-collapse ${isNavOpen ? "show" : ""}`}
+            id="navbarSupportedContent"
+          >
             <ul className="navbar-nav me-auto mb-2 mb-lg-0">
               <li className="nav-item">
                 <Link
@@ -82,6 +87,7 @@ export default function Header() {
                   aria-current="page"
                   to="/"
                   style={{ fontWeight: "bold" }}
+                  onClick={closeMenus}
                 >
                   Accueil
                 </Link>
@@ -102,7 +108,7 @@ export default function Header() {
                   </a>
                   <ul className="dropdown-menu">
                     <li>
-                      <Link className="dropdown-item" to="/catalogue">
+                      <Link className="dropdown-item" to="/catalogue" onClick={closeMenus}>
                         Catalogue
                       </Link>
                     </li>
@@ -110,17 +116,17 @@ export default function Header() {
                       <hr className="dropdown-divider" />
                     </li>
                     <li>
-                      <Link className="dropdown-item" to="/pageCategories">
+                      <Link className="dropdown-item" to="/pageCategories" onClick={closeMenus}>
                         Gestion de catégorie
                       </Link>
                     </li>
                     <li>
-                      <Link className="dropdown-item" to="/pageImages">
+                      <Link className="dropdown-item" to="/pageImages" onClick={closeMenus}>
                         Gestion des images
                       </Link>
                     </li>
                     <li>
-                      <Link className="dropdown-item" to="/pageArticles">
+                      <Link className="dropdown-item" to="/pageArticles" onClick={closeMenus}>
                         Gestion des articles
                       </Link>
                     </li>
@@ -128,17 +134,17 @@ export default function Header() {
                       <hr className="dropdown-divider" />
                     </li>
                     <li>
-                      <Link className="dropdown-item" to="/pagePaniers">
+                      <Link className="dropdown-item" to="/pagePaniers" onClick={closeMenus}>
                         Gestion des paniers
                       </Link>
                     </li>
                     <li>
-                      <Link className="dropdown-item" to="/pageCommandes">
+                      <Link className="dropdown-item" to="/pageCommandes" onClick={closeMenus}>
                         Gestion des commandes
                       </Link>
                     </li>
                     <li>
-                      <Link className="dropdown-item" to="/pageLigneCommandes">
+                      <Link className="dropdown-item" to="/pageLigneCommandes" onClick={closeMenus}>
                         Gestion des lignes de commande
                       </Link>
                     </li>
@@ -146,7 +152,7 @@ export default function Header() {
                       <hr className="dropdown-divider" />
                     </li>
                     <li>
-                      <Link className="dropdown-item" to="/users">
+                      <Link className="dropdown-item" to="/users" onClick={closeMenus}>
                         Gestion des utilisateurs
                       </Link>
                     </li>
@@ -158,6 +164,7 @@ export default function Header() {
                     className="nav-link"
                     to="/catalogue"
                     style={{ fontWeight: "bold" }}
+                    onClick={closeMenus}
                   >
                     Catalogue
                   </Link>
@@ -195,7 +202,7 @@ export default function Header() {
 
             <div className="d-flex align-items-center ms-lg-3 mt-2 mt-lg-0">
               <div className="icone_panier position-relative me-3">
-                <Link to="/panier" style={{ textDecoration: "none" }}>
+                <Link to="/panier" style={{ textDecoration: "none" }} onClick={closeMenus}>
                   <img
                     src="/images/icone_panier.png"
                     alt="logo_panier"
@@ -212,7 +219,7 @@ export default function Header() {
                 </Link>
               </div>
 
-              <li className="nav-item dropdown list-unstyled">
+              <div className="dropdown position-relative">
                 <a
                   className="nav-link"
                   href="#"
@@ -222,15 +229,13 @@ export default function Header() {
                   style={{ cursor: "pointer" }}
                 >
                   {isLoggedIn ? (
-                    <>
-                      <img
-                        src="/images/icons8-avatar-30.png"
-                        alt="Avatar"
-                        width="30"
-                        height="30"
-                        className="rounded-circle me-1"
-                      />
-                    </>
+                    <img
+                      src="/images/icons8-avatar-30.png"
+                      alt="Avatar"
+                      width="30"
+                      height="30"
+                      className="rounded-circle me-1"
+                    />
                   ) : (
                     "Mon Compte"
                   )}
@@ -249,20 +254,12 @@ export default function Header() {
                     {!isLoggedIn ? (
                       <>
                         <li>
-                          <Link
-                            className="dropdown-item"
-                            to="/login"
-                            onClick={() => setIsProfileMenuOpen(false)}
-                          >
+                          <Link className="dropdown-item" to="/login" onClick={closeMenus}>
                             Connexion
                           </Link>
                         </li>
                         <li>
-                          <Link
-                            className="dropdown-item"
-                            to="/signup"
-                            onClick={() => setIsProfileMenuOpen(false)}
-                          >
+                          <Link className="dropdown-item" to="/signup" onClick={closeMenus}>
                             Inscription
                           </Link>
                         </li>
@@ -270,11 +267,7 @@ export default function Header() {
                     ) : (
                       <>
                         <li>
-                          <Link
-                            className="dropdown-item"
-                            to="/profile"
-                            onClick={() => setIsProfileMenuOpen(false)}
-                          >
+                          <Link className="dropdown-item" to="/profile" onClick={closeMenus}>
                             Mon Profil
                           </Link>
                         </li>
@@ -282,11 +275,7 @@ export default function Header() {
                           <hr className="dropdown-divider" />
                         </li>
                         <li>
-                          <Link
-                            className="dropdown-item"
-                            to="/logout"
-                            onClick={() => setIsProfileMenuOpen(false)}
-                          >
+                          <Link className="dropdown-item" to="/logout" onClick={closeMenus}>
                             Déconnexion
                           </Link>
                         </li>
@@ -294,7 +283,7 @@ export default function Header() {
                     )}
                   </ul>
                 )}
-              </li>
+              </div>
             </div>
           </div>
         </div>
@@ -302,6 +291,7 @@ export default function Header() {
     </header>
   );
 }
+
 
 
 
