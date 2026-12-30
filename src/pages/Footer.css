@@ -14,7 +14,7 @@
   align-items: center;
   padding: 0 24px;
   text-align: center;
-  gap: clamp(24px, 8vw, 185px);
+  gap: clamp(24px, 6vw, 120px);
 }
 
 .left-column {
@@ -40,18 +40,13 @@
   justify-content: center;
 }
 
-.ecommerce_icons {
-  display: flex;
-  gap: 5px;
-  justify-content: center;
-  align-items: center;
-}
-
+.ecommerce_icons,
 .footer-column.right-column .ecommerce_icons {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-direction: row;
+  gap: 10px;
   justify-content: center;
+  align-items: center;
 }
 
 @media (max-width: 900px) {
