@@ -81,8 +81,16 @@
 
 /* === Responsive === */
 
-/* Ordinateur portable (1280×800) : vignettes latérales qui dépassent la grande image */
+/* Ordinateur portable (1280×800) */
 @media (max-width: 1400px) and (min-width: 901px) {
+  .accueil-container {
+    padding-top: 28px;
+  }
+
+  .categories-top {
+    margin-top: 12px;
+  }
+
   .categories-top,
   .categories-bottom {
     display: flex;
@@ -90,7 +98,9 @@
     align-items: center;
     gap: 0;
     max-width: 1120px;
-    margin: 0 auto 30px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 30px;
   }
 
   .categories-bottom {
@@ -108,7 +118,7 @@
   }
 }
 
-/* Tablette (768×1024) : dépassement latéral des vignettes de part et d'autre */
+/* Tablette (768×1024) */
 @media (max-width: 900px) and (min-width: 601px) {
   .categories-top,
   .categories-bottom {
@@ -139,7 +149,7 @@
   }
 }
 
-/* Mobile (375×812) : garde les 6 catégories visibles + dépassement latéral */
+/* Mobile (375×812) */
 @media (max-width: 600px) {
   .categories-top,
   .categories-bottom {
