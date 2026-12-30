@@ -1,18 +1,21 @@
 /* Structure principale */
 .accueil-container {
   overflow-x: hidden;
+  padding: 16px;
 }
 
 /* Images principales (catégories) */
 .category-item {
   position: relative;
-  display: inline-block;
-  margin: 10px;
+  display: block;
   text-align: center;
+  text-decoration: none;
+  width: 100%;
+  max-width: 160px;
 }
 
 .category-item img {
-  width: 150px;
+  width: 100%;
   height: 200px;
   object-fit: cover;
   border-radius: 6px;
@@ -23,59 +26,104 @@
 /* Nom collé sur l’image (overlay) */
 .category-title {
   position: absolute;
-  bottom: 5px;
+  bottom: 6px;
   left: 50%;
   transform: translateX(-50%);
   font-weight: bold;
   font-size: 14px;
   color: white;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.65);
   padding: 2px 8px;
   border-radius: 4px;
   white-space: nowrap;
 }
 
-/* Bloc du haut (Masques, Têtes, Statues) */
-.categories-top {
-  display: flex;
-  justify-content: center;
-  gap: 490px; 
-  margin-bottom: 30px; 
+/* Blocs du haut et du bas : 3 colonnes alignées et espacées automatiquement */
+.categories-top,
+.categories-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: clamp(12px, 4vw, 48px);
+  max-width: 1000px;
+  margin: 0 auto 30px;
+}
+
+.categories-bottom {
+  margin-top: 30px;
+  margin-bottom: 40px;
 }
 
 /* Grande image centrale */
 .main-image {
   text-align: center;
-  margin-bottom: 40px; 
+  margin: 0 auto 30px;
+  max-width: 1000px;
 }
 
 .main-image img {
-  max-width: 1000px;
   width: 100%;
+  height: auto;
   border-radius: 10px;
   border: 3px solid #333;
-}
-
-/* Bloc du bas (Boucliers, Tissus, Tabourets) */
-.categories-bottom {
-  display: flex;
-  justify-content: center;
-  gap: 490px; 
-  margin-top: 30px;
-  margin-bottom: 40px; 
+  display: block;
 }
 
 /* Texte de présentation */
 .presentation-text {
-   color: black; 
-   font-weight: bold;
+  color: black;
+  font-weight: bold;
 }
 
 .site-title {
-  font-family: 'Algerian', 'Times New Roman', serif; 
-  color: blue; 
-  font-size: 3rem; 
+  font-family: 'Algerian', 'Times New Roman', serif;
+  color: blue;
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+
+/* Tablette (≤ 768px) */
+@media (max-width: 768px) {
+  .category-item img {
+    height: 160px;
+  }
+
+  .categories-top,
+  .categories-bottom {
+    gap: 12px;
+  }
+}
+
+/* Mobile (≤ 480px) */
+@media (max-width: 480px) {
+  .accueil-container {
+    padding: 12px 8px;
+  }
+
+  .category-item img {
+    height: 115px;
+  }
+
+  .category-title {
+    font-size: 11px;
+    padding: 2px 5px;
+  }
+
+  .categories-top,
+  .categories-bottom {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .categories-bottom {
+    margin-top: 18px;
+    margin-bottom: 24px;
+  }
+
+  .main-image {
+    margin-bottom: 18px;
+  }
 }
 
