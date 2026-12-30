@@ -96,11 +96,20 @@
   }
 }
 
-/* Tablette (768×1024) : conserve le dépassement latéral des vignettes */
-@media (max-width: 900px) {
+/* Tablette (768×1024) : dépassement latéral des vignettes de part et d'autre */
+@media (max-width: 900px) and (min-width: 601px) {
   .categories-top,
   .categories-bottom {
-    gap: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    max-width: 736px;
+    margin: 16px auto;
+  }
+
+  .category-item {
+    margin: 0;
   }
 
   .category-item img {
@@ -108,8 +117,13 @@
     height: 175px;
   }
 
+  .main-image {
+    margin: 16px auto 24px;
+  }
+
   .main-image img {
-    max-width: 460px;
+    width: 440px;
+    max-width: 100%;
   }
 }
 
