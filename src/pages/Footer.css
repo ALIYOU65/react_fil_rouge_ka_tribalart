@@ -41,6 +41,12 @@
   justify-content: center;
 }
 
+.contact-info p,
+.phone p,
+.copyright p {
+  margin: 0;
+}
+
 .ecommerce_icons,
 .footer-column.right-column .ecommerce_icons {
   display: flex;
@@ -64,38 +70,74 @@
 
 @media (max-width: 600px) {
   .footer {
-    padding: 14px 12px;
+    padding: 12px 10px;
   }
 
   .footer-container {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "left center right"
+      "email email phone";
     align-items: center;
-    gap: 10px;
+    gap: 8px 6px;
     padding: 0;
-    font-size: 0.8rem;
+    font-size: 0.72rem;
   }
 
-  .footer-container img {
-    display: none;
+  .left-column {
+    grid-area: left;
+    gap: 6px;
   }
 
-  .social-icons img,
-  .ecommerce_icons img,
-  .footer-column.right-column .ecommerce_icons img {
-    display: inline-block;
+  .center-column {
+    grid-area: center;
+    gap: 4px;
+  }
+
+  .right-column {
+    grid-area: right;
+    gap: 6px;
+  }
+
+  .contact-info {
+    grid-area: email;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .phone {
+    grid-area: phone;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* Couvertures de livres en miniature */
+  .left-column > img,
+  .center-column > img,
+  .right-column > img {
+    width: auto;
+    max-width: 100%;
+    max-height: 62px;
+    height: auto;
+  }
+
+  /* Icônes sociales et e-commerce compactes */
+  .social-icons img {
     width: 22px;
     height: 22px;
     object-fit: contain;
   }
 
-  .left-column,
-  .footer-column.center-column,
-  .footer-column.right-column {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
+  .ecommerce_icons img,
+  .footer-column.right-column .ecommerce_icons img {
+    width: 34px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .copyright {
+    font-size: 0.65rem;
   }
 }
 
