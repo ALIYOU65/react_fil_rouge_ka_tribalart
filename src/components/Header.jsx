@@ -39,7 +39,7 @@ export default function Header() {
   return (
     <header style={{ width: "100%", margin: 0, padding: 0 }}>
       <nav
-        className="navbar navbar-expand-lg"
+        className="navbar navbar-expand-md"
         style={{
           backgroundColor: "#87CEEB",
           width: "100%",
@@ -60,7 +60,7 @@ export default function Header() {
             <img
               src="/images/Logo1.png"
               alt="Logo"
-              width="80"
+              width="72"
               style={{ margin: "10px 0" }}
             />
           </Link>
@@ -80,7 +80,7 @@ export default function Header() {
             className={`collapse navbar-collapse ${isNavOpen ? "show" : ""}`}
             id="navbarSupportedContent"
           >
-            <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+            <ul className="navbar-nav me-auto mb-2 mb-md-0">
               <li className="nav-item">
                 <Link
                   className="nav-link active"
@@ -172,7 +172,7 @@ export default function Header() {
               )}
             </ul>
 
-            <form className="d-flex my-2 my-lg-0" role="recherche" onSubmit={handleSearchSubmit}>
+            <form className="d-flex my-2 my-md-0" role="recherche" onSubmit={handleSearchSubmit}>
               <input
                 className="form-control me-2"
                 type="text"
@@ -183,6 +183,7 @@ export default function Header() {
                 style={{
                   backgroundColor: "#F5F5F5",
                   borderRadius: "10px",
+                  minWidth: "120px",
                 }}
               />
 
@@ -200,13 +201,13 @@ export default function Header() {
               </button>
             </form>
 
-            <div className="d-flex align-items-center ms-lg-3 mt-2 mt-lg-0">
-              <div className="icone_panier position-relative me-3">
+            <div className="d-flex align-items-center ms-md-3 mt-2 mt-md-0 flex-shrink-0">
+              <div className="icone_panier position-relative me-2">
                 <Link to="/panier" style={{ textDecoration: "none" }} onClick={closeMenus}>
                   <img
                     src="/images/icone_panier.png"
                     alt="logo_panier"
-                    width="50"
+                    width="44"
                   />
                   {nombreArticles > 0 && (
                     <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
@@ -221,7 +222,7 @@ export default function Header() {
 
               <div className="dropdown position-relative">
                 <a
-                  className="nav-link"
+                  className="nav-link text-nowrap"
                   href="#"
                   role="button"
                   onClick={toggleProfileMenu}
