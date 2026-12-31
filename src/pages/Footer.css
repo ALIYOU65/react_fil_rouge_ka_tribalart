@@ -93,7 +93,8 @@
 
   .phone {
     grid-area: phone;
-    text-align: right;
+    text-align: center; /* ou right + padding-right: 12px */
+    padding-right: 8px;
     white-space: nowrap;
   }
 
