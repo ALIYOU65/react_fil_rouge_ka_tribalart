@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import ListeLigneCommandes from './ListeLigneCommandes';
 import FormulaireLigneCommande from './FormulaireLigneCommande';
 import FormulaireModificationLigneCommande from './FormulaireModificationLigneCommande';
@@ -6,6 +6,7 @@ import FormulaireModificationLigneCommande from './FormulaireModificationLigneCo
 export default function PageLigneCommandes() {
   const [rafraichir, setRafraichir] = useState(false);
   const [ligneCommandeAEditer, setLigneCommandeAEditer] = useState(null);
+  const formRef = useRef(null);
 
   const gererSoumissionFormulaire = () => {
     setRafraichir(prev => !prev);
@@ -14,6 +15,12 @@ export default function PageLigneCommandes() {
 
   const onEditer = (ligneCommande) => {
     setLigneCommandeAEditer(ligneCommande);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
   };
   
   const onAnnulerModification = () => {
@@ -24,15 +31,17 @@ export default function PageLigneCommandes() {
     <div className="container mt-5">
       <h1 className="text-center mb-4">Gestion des Lignes de Commande</h1>
       
-      {ligneCommandeAEditer ? (
-        <FormulaireModificationLigneCommande 
-          ligneCommande={ligneCommandeAEditer} 
-          onFormSubmit={gererSoumissionFormulaire} 
-          onCancel={onAnnulerModification}
-        />
-      ) : (
-        <FormulaireLigneCommande onFormSubmit={gererSoumissionFormulaire} />
-      )}
+      <div ref={formRef} style={{ scrollMarginTop: '90px' }}>
+        {ligneCommandeAEditer ? (
+          <FormulaireModificationLigneCommande 
+            ligneCommande={ligneCommandeAEditer} 
+            onFormSubmit={gererSoumissionFormulaire} 
+            onCancel={onAnnulerModification}
+          />
+        ) : (
+          <FormulaireLigneCommande onFormSubmit={gererSoumissionFormulaire} />
+        )}
+      </div>
       
       <hr className="my-5" />
       <ListeLigneCommandes 
