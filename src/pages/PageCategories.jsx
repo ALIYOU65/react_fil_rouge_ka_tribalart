@@ -1,14 +1,21 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import FormulaireCategorie from './FormulaireCategorie'; 
 import ListeCategories from './ListeCategories';
 
 export default function PageCategories() {
   const [categorieAEditer, setCategorieAEditer] = useState(null);
   const [rafraichirListe, setRafraichirListe] = useState(false);
+  const formRef = useRef(null);
 
   // Gère le clic sur le bouton "Modifier" pour passer la catégorie au formulaire
   const gererClicEdition = (categorie) => {
     setCategorieAEditer(categorie);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
   };
 
   // Gère la soumission du formulaire ou la suppression pour rafraîchir la liste
@@ -20,10 +27,12 @@ export default function PageCategories() {
   return (
     <div className="container mt-5">
       <h1 className="text-center mb-4">Gestion des catégories</h1>
-      <FormulaireCategorie
-        categorieAEditer={categorieAEditer}
-        onFormSubmit={gererSoumissionFormulaire}
-      />
+      <div ref={formRef} style={{ scrollMarginTop: '90px' }}>
+        <FormulaireCategorie
+          categorieAEditer={categorieAEditer}
+          onFormSubmit={gererSoumissionFormulaire}
+        />
+      </div>
       <hr className="my-5" />
       <ListeCategories
         onEditer={gererClicEdition}
