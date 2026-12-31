@@ -95,6 +95,8 @@ export default function PageCatalogue() {
   return (
     <div className="container mt-5">
       <h1 className="text-center mb-4">Catalogue des articles</h1>
+
+      {/* Version desktop / tablette */}
       <div className="table-responsive">
         <table className="table table-bordered w-90">
           <thead className="table-header">
@@ -130,7 +132,10 @@ export default function PageCatalogue() {
                   <td>
                     <div className="d-flex justify-content-center">
                       {article.images?.length > 0 && article.images[0].images?.length > 0 ? (
-                        <div className="image-container" onClick={() => handleZoomImage(article.images[0].images[0].url)}>
+                        <div
+                          className="image-container"
+                          onClick={() => handleZoomImage(article.images[0].images[0].url)}
+                        >
                           <img
                             src={article.images[0].images[0].url}
                             alt={article.nom}
@@ -184,29 +189,109 @@ export default function PageCatalogue() {
             )}
           </tbody>
         </table>
+      </div>
 
-        <div className="d-flex justify-content-center mt-4 pagination-container">
-          <button
-            className="pagination-btn me-2"
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage(currentPage - 1)}
-          >
-            Précédent
-          </button>
-          <span className="btn btn-light border">{currentPage}</span>
-          <button
-            className="pagination-btn ms-2"
-            disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage(currentPage + 1)}
-          >
-            Suivant
-          </button>
-        </div>
+      {/* Version mobile (≤ 768px) */}
+      <div className="catalogue-mobile-list">
+        {currentArticles.length > 0 ? (
+          currentArticles.map(article => (
+            <div key={article._id} className="catalogue-card">
+              <div>
+                {article.images?.length > 0 && article.images[0].images?.length > 0 ? (
+                  <div
+                    className="image-container"
+                    onClick={() => handleZoomImage(article.images[0].images[0].url)}
+                  >
+                    <img
+                      src={article.images[0].images[0].url}
+                      alt={article.nom}
+                      className="rounded"
+                    />
+                    <span className="zoom-icon">🔍</span>
+                  </div>
+                ) : (
+                  <small>Aucune image</small>
+                )}
+              </div>
+
+              <div>
+                <h2 className="catalogue-card-title">{article.nom}</h2>
+                <div className="catalogue-card-meta">
+                  {article.categories?.map(cat => cat.nom).join(', ')} • {article.origine} • <strong>{article.prix} €</strong>
+                </div>
+                <div className="catalogue-card-desc">
+                  {article.description?.substring(0, 55)}...
+                  <button
+                    className="btn btn-link p-0 ms-1"
+                    onClick={() => handleVoirClick(article._id)}
+                  >
+                    Lire plus
+                  </button>
+                </div>
+                <div className="catalogue-card-actions">
+                  <button
+                    className="btn btn-primary btn-sm"
+                    onClick={() => handleVoirClick(article._id)}
+                  >
+                    Voir
+                  </button>
+                  {article.statut === "Vendu" && (
+                    <span className="badge bg-danger">Vendu</span>
+                  )}
+                  {isAdmin && (
+                    <>
+                      <button
+                        className="btn btn-warning btn-sm"
+                        onClick={() => handleModifierClick(article._id)}
+                      >
+                        Modifier
+                      </button>
+                      <button
+                        className="btn btn-danger btn-sm"
+                        onClick={() => handleDelete(article._id)}
+                      >
+                        Supprimer
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <p className="text-center">Aucun article trouvé.</p>
+        )}
+      </div>
+
+      {/* Pagination commune desktop + mobile */}
+      <div className="d-flex justify-content-center mt-4 pagination-container">
+        <button
+          className="pagination-btn me-2"
+          disabled={currentPage === 1}
+          onClick={() => setCurrentPage(currentPage - 1)}
+        >
+          Précédent
+        </button>
+        <span className="btn btn-light border">{currentPage}</span>
+        <button
+          className="pagination-btn ms-2"
+          disabled={currentPage === totalPages || totalPages === 0}
+          onClick={() => setCurrentPage(currentPage + 1)}
+        >
+          Suivant
+        </button>
       </div>
 
       {zoomImage && (
-        <div className="modal show d-block" style={{ backgroundColor: 'rgba(0, 0, 0, 0.8)' }} onClick={() => setZoomImage(null)}>
-          <div className="modal-dialog modal-xl modal-dialog-centered" onClick={(e) => e.stopPropagation()}>
+        <div
+          className="modal show d-block"
+          style={{ backgroundColor: 'rgba(0, 0, 0, 0.8)' }}
+          onClick={() => setZoomImage(null)}
+        >
+          <div
+            className="modal-dialog modal-xl modal-dialog-centered"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="modal-content bg-transparent border-0">
               <div className="modal-body text-center p-0">
                 <img src={zoomImage} alt="Zoomed" className="modal-image" />
@@ -218,7 +303,6 @@ export default function PageCatalogue() {
     </div>
   );
 }
-
 
 
 
