@@ -50,37 +50,95 @@ export default function ListePaniers({ rafraichir, onEditer }) {
   if (error) return <div className="alert alert-danger mt-5">{error}</div>;
 
   return (
-    <div>
+    <div className="w-100">
       {paniers.length === 0 ? (
         <p>Aucun panier trouvé.</p>
       ) : (
-        <table className="table table-striped table-hover">
-          <thead>
-            <tr>
-              <th>ID Panier</th>
-              <th>Utilisateur</th>
-              <th>Statut</th>
-              <th>Montant Total</th>
-              <th>Nombre d'articles</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
+        <>
+          {/* Tablette / Desktop */}
+          <div className="table-responsive d-none d-md-block">
+            <table className="table table-striped table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>ID Panier</th>
+                  <th>Utilisateur</th>
+                  <th>Statut</th>
+                  <th>Montant Total</th>
+                  <th>Nombre d'articles</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {paniers.map(panier => (
+                  <tr key={panier._id}>
+                    <td className="text-break">{panier._id}</td>
+                    <td>{panier.user?.nom} {panier.user?.prenom}</td>
+                    <td>{panier.statut}</td>
+                    <td>{panier.montantTotal} €</td>
+                    <td>{panier.articles.length}</td>
+                    <td>
+                      <div className="d-flex flex-wrap gap-2">
+                        <button
+                          onClick={() => onEditer(panier)}
+                          className="btn btn-sm btn-info"
+                        >
+                          Modifier
+                        </button>
+                        <button
+                          onClick={() => handleDelete(panier._id)}
+                          className="btn btn-sm btn-danger"
+                        >
+                          Supprimer
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile (< 768px) */}
+          <div className="d-md-none d-flex flex-column gap-3 mb-4">
             {paniers.map(panier => (
-              <tr key={panier._id}>
-                <td>{panier._id}</td>
-                <td>{panier.user?.nom} {panier.user?.prenom}</td>
-                <td>{panier.statut}</td>
-                <td>{panier.montantTotal} €</td>
-                <td>{panier.articles.length}</td>
-                <td>
-                  <button onClick={() => onEditer(panier)} className="btn btn-sm btn-info me-2">Modifier</button>
-                  <button onClick={() => handleDelete(panier._id)} className="btn btn-sm btn-danger">Supprimer</button>
-                </td>
-              </tr>
+              <div key={panier._id} className="card shadow-sm border">
+                <div className="card-body p-3">
+                  <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+                    <strong className="text-break" style={{ fontSize: '0.85rem' }}>
+                      #{panier._id}
+                    </strong>
+                    <span className="badge bg-secondary">{panier.statut}</span>
+                  </div>
+
+                  <div className="small mb-1">
+                    <strong>Utilisateur :</strong> {panier.user?.nom} {panier.user?.prenom}
+                  </div>
+                  <div className="small mb-1">
+                    <strong>Montant Total :</strong> {panier.montantTotal} €
+                  </div>
+                  <div className="small mb-3">
+                    <strong>Articles :</strong> {panier.articles.length}
+                  </div>
+
+                  <div className="d-flex gap-2">
+                    <button
+                      onClick={() => onEditer(panier)}
+                      className="btn btn-sm btn-info flex-fill"
+                    >
+                      Modifier
+                    </button>
+                    <button
+                      onClick={() => handleDelete(panier._id)}
+                      className="btn btn-sm btn-danger flex-fill"
+                    >
+                      Supprimer
+                    </button>
+                  </div>
+                </div>
+              </div>
             ))}
-          </tbody>
-        </table>
+          </div>
+        </>
       )}
     </div>
   );
