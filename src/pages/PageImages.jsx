@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import FormulaireImage from './FormulaireImage';
 import ListeImages from './ListeImages';
 import FormulaireModification from './FormulaireModification';
@@ -6,6 +6,7 @@ import FormulaireModification from './FormulaireModification';
 export default function PageImages() {
   const [rafraichirListe, setRafraichirListe] = useState(false);
   const [imageAEditer, setImageAEditer] = useState(null);
+  const formRef = useRef(null);
 
   const gererSoumissionFormulaire = () => {
     setRafraichirListe(prev => !prev);
@@ -14,20 +15,28 @@ export default function PageImages() {
 
   const onEditer = (image) => {
     setImageAEditer(image);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
   };
   
   return (
     <div className="container mt-5 mb-5">
       <h1 className="text-center mb-4">Gestion des images</h1>
       
-      {imageAEditer ? (
-        <FormulaireModification 
-          image={imageAEditer} 
-          onFormSubmit={gererSoumissionFormulaire} 
-        />
-      ) : (
-        <FormulaireImage onFormSubmit={gererSoumissionFormulaire} />
-      )}
+      <div ref={formRef} style={{ scrollMarginTop: '90px' }}>
+        {imageAEditer ? (
+          <FormulaireModification 
+            image={imageAEditer} 
+            onFormSubmit={gererSoumissionFormulaire} 
+          />
+        ) : (
+          <FormulaireImage onFormSubmit={gererSoumissionFormulaire} />
+        )}
+      </div>
       
       <hr className="my-5" />
       <ListeImages 
