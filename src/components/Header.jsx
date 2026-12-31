@@ -38,6 +38,28 @@ export default function Header() {
 
   return (
     <header style={{ width: "100%", margin: 0, padding: 0 }}>
+      <style>{`
+        .profile-dropdown-menu {
+          position: static;
+          width: 100%;
+          margin-top: 8px;
+          box-shadow: none;
+        }
+        @media (min-width: 768px) {
+          .profile-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: auto;
+            width: auto;
+            min-width: 180px;
+            margin-top: 6px;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            z-index: 1050;
+          }
+        }
+      `}</style>
+
       <nav
         className="navbar navbar-expand-md"
         style={{
@@ -201,89 +223,83 @@ export default function Header() {
               </button>
             </form>
 
-            <div className="d-flex align-items-center ms-md-3 mt-2 mt-md-0 flex-shrink-0">
-              <div className="icone_panier position-relative me-2">
-                <Link to="/panier" style={{ textDecoration: "none" }} onClick={closeMenus}>
-                  <img
-                    src="/images/icone_panier.png"
-                    alt="logo_panier"
-                    width="44"
-                  />
-                  {nombreArticles > 0 && (
-                    <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                      {nombreArticles}
-                      <span className="visually-hidden">
-                        articles dans le panier
-                      </span>
-                    </span>
-                  )}
-                </Link>
-              </div>
-
-              <div className="dropdown position-relative">
-                <a
-                  className="nav-link text-nowrap"
-                  href="#"
-                  role="button"
-                  onClick={toggleProfileMenu}
-                  aria-expanded={isProfileMenuOpen}
-                  style={{ cursor: "pointer" }}
-                >
-                  {isLoggedIn ? (
+            <div className="d-flex flex-column flex-md-row align-items-stretch align-items-md-center ms-md-3 mt-2 mt-md-0 flex-shrink-0">
+              <div className="d-flex align-items-center gap-3">
+                <div className="icone_panier position-relative">
+                  <Link to="/panier" style={{ textDecoration: "none" }} onClick={closeMenus}>
                     <img
-                      src="/images/icons8-avatar-30.png"
-                      alt="Avatar"
-                      width="30"
-                      height="30"
-                      className="rounded-circle me-1"
+                      src="/images/icone_panier.png"
+                      alt="logo_panier"
+                      width="44"
                     />
-                  ) : (
-                    "Mon Compte"
-                  )}
-                </a>
-
-                {isProfileMenuOpen && (
-                  <ul
-                    className="dropdown-menu dropdown-menu-end show"
-                    style={{
-                      position: "absolute",
-                      inset: "auto 0px 0px auto",
-                      margin: "0px",
-                      transform: "translate3d(0px, 40px, 0px)",
-                    }}
-                  >
-                    {!isLoggedIn ? (
-                      <>
-                        <li>
-                          <Link className="dropdown-item" to="/login" onClick={closeMenus}>
-                            Connexion
-                          </Link>
-                        </li>
-                        <li>
-                          <Link className="dropdown-item" to="/signup" onClick={closeMenus}>
-                            Inscription
-                          </Link>
-                        </li>
-                      </>
-                    ) : (
-                      <>
-                        <li>
-                          <Link className="dropdown-item" to="/profile" onClick={closeMenus}>
-                            Mon Profil
-                          </Link>
-                        </li>
-                        <li>
-                          <hr className="dropdown-divider" />
-                        </li>
-                        <li>
-                          <Link className="dropdown-item" to="/logout" onClick={closeMenus}>
-                            Déconnexion
-                          </Link>
-                        </li>
-                      </>
+                    {nombreArticles > 0 && (
+                      <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {nombreArticles}
+                        <span className="visually-hidden">
+                          articles dans le panier
+                        </span>
+                      </span>
                     )}
-                  </ul>
-                )}
+                  </Link>
+                </div>
+
+                <div className="dropdown position-relative flex-grow-1 flex-md-grow-0">
+                  <a
+                    className="nav-link text-nowrap d-inline-flex align-items-center"
+                    href="#"
+                    role="button"
+                    onClick={toggleProfileMenu}
+                    aria-expanded={isProfileMenuOpen}
+                    style={{ cursor: "pointer" }}
+                  >
+                    {isLoggedIn ? (
+                      <img
+                        src="/images/icons8-avatar-30.png"
+                        alt="Avatar"
+                        width="30"
+                        height="30"
+                        className="rounded-circle me-1"
+                      />
+                    ) : (
+                      "Mon Compte"
+                    )}
+                  </a>
+
+                  {isProfileMenuOpen && (
+                    <ul className="dropdown-menu show profile-dropdown-menu">
+                      {!isLoggedIn ? (
+                        <>
+                          <li>
+                            <Link className="dropdown-item" to="/login" onClick={closeMenus}>
+                              Connexion
+                            </Link>
+                          </li>
+                          <li>
+                            <Link className="dropdown-item" to="/signup" onClick={closeMenus}>
+                              Inscription
+                            </Link>
+                          </li>
+                        </>
+                      ) : (
+                        <>
+                          <li>
+                            <Link className="dropdown-item" to="/profile" onClick={closeMenus}>
+                              Mon Profil
+                            </Link>
+                          </li>
+                          <li>
+                            <hr className="dropdown-divider" />
+                          </li>
+                          <li>
+                            <Link className="dropdown-item" to="/logout" onClick={closeMenus}>
+                              Déconnexion
+                            </Link>
+                          </li>
+                        </>
+                      )}
+                    </ul>
+                  )}
+                </div>
               </div>
             </div>
           </div>
@@ -292,7 +308,6 @@ export default function Header() {
     </header>
   );
 }
-
 
 
 
