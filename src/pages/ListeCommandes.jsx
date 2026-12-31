@@ -3,6 +3,23 @@ import axios from 'axios';
 
 const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/commandes`;
 
+const getStatutBadgeClass = (statut) => {
+  switch (statut) {
+    case 'PAYEE':
+    case 'LIVREE':
+      return 'bg-success';
+    case 'EN_ATTENTE':
+    case 'EN_COURS':
+      return 'bg-warning text-dark';
+    case 'EXPEDIEE':
+      return 'bg-info text-dark';
+    case 'ANNULEE':
+      return 'bg-danger';
+    default:
+      return 'bg-secondary';
+  }
+};
+
 export default function ListeCommandes({ rafraichir, onEditer }) {
   const [commandes, setCommandes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -66,7 +83,11 @@ export default function ListeCommandes({ rafraichir, onEditer }) {
                   <tr key={commande._id}>
                     <td className="text-break">{commande.numero}</td>
                     <td className="text-nowrap">{commande.prixTotal} €</td>
-                    <td>{commande.statut}</td>
+                    <td>
+                      <span className={`badge text-nowrap ${getStatutBadgeClass(commande.statut)}`}>
+                        {commande.statut}
+                      </span>
+                    </td>
                     <td className="text-nowrap">{new Date(commande.date).toLocaleDateString()}</td>
                     <td>
                       <div className="d-flex flex-wrap gap-2">
@@ -99,7 +120,9 @@ export default function ListeCommandes({ rafraichir, onEditer }) {
                     <strong className="text-break" style={{ fontSize: '0.85rem' }}>
                       {commande.numero}
                     </strong>
-                    <span className="badge bg-secondary text-nowrap">{commande.statut}</span>
+                    <span className={`badge text-nowrap ${getStatutBadgeClass(commande.statut)}`}>
+                      {commande.statut}
+                    </span>
                   </div>
 
                   <div className="small mb-1">
