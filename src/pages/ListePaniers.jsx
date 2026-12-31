@@ -4,19 +4,6 @@ import { useAuth } from '../contexts/AuthContext';
 
 const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/paniers`;
 
-const getStatutBadgeClass = (statut) => {
-  switch (statut) {
-    case 'VALIDE':
-      return 'bg-success';
-    case 'EN_COURS':
-      return 'bg-warning text-dark';
-    case 'ANNULE':
-      return 'bg-danger';
-    default:
-      return 'bg-secondary';
-  }
-};
-
 export default function ListePaniers({ rafraichir, onEditer }) {
   const [paniers, setPaniers] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -86,12 +73,8 @@ export default function ListePaniers({ rafraichir, onEditer }) {
                   <tr key={panier._id}>
                     <td className="text-break">{panier._id}</td>
                     <td>{panier.user?.nom} {panier.user?.prenom}</td>
-                    <td>
-                      <span className={`badge text-nowrap ${getStatutBadgeClass(panier.statut)}`}>
-                        {panier.statut}
-                      </span>
-                    </td>
-                    <td className="text-nowrap">{panier.montantTotal} €</td>
+                    <td>{panier.statut}</td>
+                    <td>{panier.montantTotal} €</td>
                     <td>{panier.articles.length}</td>
                     <td>
                       <div className="d-flex flex-wrap gap-2">
@@ -124,17 +107,14 @@ export default function ListePaniers({ rafraichir, onEditer }) {
                     <strong className="text-break" style={{ fontSize: '0.85rem' }}>
                       #{panier._id}
                     </strong>
-                    <span className={`badge text-nowrap ${getStatutBadgeClass(panier.statut)}`}>
-                      {panier.statut}
-                    </span>
+                    <span className="badge bg-secondary">{panier.statut}</span>
                   </div>
 
                   <div className="small mb-1">
                     <strong>Utilisateur :</strong> {panier.user?.nom} {panier.user?.prenom}
                   </div>
                   <div className="small mb-1">
-                    <strong>Montant Total :</strong>{' '}
-                    <span className="text-nowrap">{panier.montantTotal} €</span>
+                    <strong>Montant Total :</strong> {panier.montantTotal} €
                   </div>
                   <div className="small mb-3">
                     <strong>Articles :</strong> {panier.articles.length}
