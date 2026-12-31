@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useAuth } from '../contexts/AuthContext'; 
 import FormulaireArticle from './FormulaireArticle';
 import ListeArticles from './ListeArticles';
@@ -10,6 +10,7 @@ export default function PageArticles() {
 
   const [rafraichirListe, setRafraichirListe] = useState(false);
   const [articleAEditer, setArticleAEditer] = useState(null);
+  const formRef = useRef(null);
 
   const gererSoumissionFormulaire = () => {
     setRafraichirListe(prev => !prev);
@@ -18,6 +19,12 @@ export default function PageArticles() {
 
   const onEditer = (article) => {
     setArticleAEditer(article);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
   };
   
   return (
@@ -25,20 +32,22 @@ export default function PageArticles() {
       <h1 className="text-center mb-4">Gestion des articles</h1>
       
       {/* Affichage conditionnel des formulaires pour les administrateurs */}
-      {isAdmin ? (
-        <>
-          {articleAEditer ? (
-            <FormulaireModificationArticle 
-              article={articleAEditer} 
-              onFormSubmit={gererSoumissionFormulaire} 
-            />
-          ) : (
-            <FormulaireArticle onFormSubmit={gererSoumissionFormulaire} />
-          )}
-        </>
-      ) : (
-        <p>Vous n'avez pas les autorisations nécessaires pour gérer les articles.</p>
-      )}
+      <div ref={formRef} style={{ scrollMarginTop: '90px' }}>
+        {isAdmin ? (
+          <>
+            {articleAEditer ? (
+              <FormulaireModificationArticle 
+                article={articleAEditer} 
+                onFormSubmit={gererSoumissionFormulaire} 
+              />
+            ) : (
+              <FormulaireArticle onFormSubmit={gererSoumissionFormulaire} />
+            )}
+          </>
+        ) : (
+          <p>Vous n'avez pas les autorisations nécessaires pour gérer les articles.</p>
+        )}
+      </div>
 
       <hr className="my-5" />
 
