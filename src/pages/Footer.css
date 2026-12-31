@@ -74,9 +74,8 @@
   }
 
   .footer-container {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 6px;
     padding: 0;
@@ -84,21 +83,37 @@
     text-align: center;
   }
 
-  .contact-info,
-  .phone {
-    text-align: center;
-    white-space: nowrap;
-    flex-shrink: 1;
-  }
-
-  .left-column,
-  .right-column {
+  .left-column {
+    grid-column: 1;
     gap: 4px;
     flex-shrink: 0;
   }
 
+  .contact-info {
+    grid-column: 2;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .center-column {
+    grid-column: 3;
     gap: 2px;
+    justify-self: center;
+  }
+
+  .phone {
+    grid-column: 4;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .right-column {
+    grid-column: 5;
+    gap: 4px;
     flex-shrink: 0;
   }
 
@@ -138,7 +153,6 @@
     white-space: nowrap;
   }
 }
-
 
 
 
