@@ -285,14 +285,39 @@ export default function PageCatalogue() {
       {zoomImage && (
         <div
           className="modal show d-block"
-          style={{ backgroundColor: 'rgba(0, 0, 0, 0.8)' }}
+          style={{ backgroundColor: 'rgba(0, 0, 0, 0.85)', zIndex: 1060 }}
           onClick={() => setZoomImage(null)}
         >
           <div
             className="modal-dialog modal-xl modal-dialog-centered"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="modal-content bg-transparent border-0">
+            <div className="modal-content bg-transparent border-0 position-relative">
+              <button
+                type="button"
+                aria-label="Fermer l'image"
+                onClick={() => setZoomImage(null)}
+                style={{
+                  position: 'absolute',
+                  top: '12px',
+                  right: '12px',
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '50%',
+                  border: 'none',
+                  backgroundColor: 'rgba(0, 0, 0, 0.75)',
+                  color: '#fff',
+                  fontSize: '1.5rem',
+                  lineHeight: 1,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  zIndex: 1070,
+                }}
+              >
+                &times;
+              </button>
               <div className="modal-body text-center p-0">
                 <img src={zoomImage} alt="Zoomed" className="modal-image" />
               </div>
