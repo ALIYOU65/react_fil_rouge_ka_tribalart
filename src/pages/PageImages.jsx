@@ -19,7 +19,7 @@ export default function PageImages() {
           top: document.documentElement.scrollHeight,
           behavior: 'smooth',
         });
-      }, 150);
+      }, 250);
     }
   };
 
@@ -41,7 +41,7 @@ export default function PageImages() {
         {imageAEditer ? (
           <FormulaireModification 
             image={imageAEditer} 
-            onFormSubmit={() => gererSoumissionFormulaire({ scrollEnBas: false })} 
+            onFormSubmit={() => gererSoumissionFormulaire({ scrollEnBas: true })} 
           />
         ) : (
           <FormulaireImage 
@@ -59,6 +59,7 @@ export default function PageImages() {
     </div>
   );
 }
+
 
 
 
