@@ -4,7 +4,7 @@ import axios from 'axios';
 const FormulaireImage = ({ onFormSubmit }) => {
   const [nom, setNom] = useState('');
   const [alt, setAlt] = useState('');
-  const [fichiers, setFichiers] = useState([{ id: 0, file: null }]);
+  const [fichiers, setFichiers] = useState([{ id: 0, file: null }]); 
   const [message, setMessage] = useState('');
 
   const handleFileChange = (e, index) => {
@@ -30,6 +30,7 @@ const FormulaireImage = ({ onFormSubmit }) => {
     formData.append('nom', nom);
     formData.append('alt', alt);
 
+    // Ajouter tous les fichiers du tableau au FormData
     fichiers.forEach((fichier) => {
       if (fichier.file) {
         formData.append('images', fichier.file);
@@ -37,19 +38,15 @@ const FormulaireImage = ({ onFormSubmit }) => {
     });
 
     try {
-      await axios.post(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/images/new`,
-        formData,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        }
-      );
+      await axios.post(`${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/images/new`, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
       setMessage('Image(s) créée(s) avec succès !');
       setNom('');
       setAlt('');
-      setFichiers([{ id: 0, file: null }]);
+      setFichiers([{ id: 0, file: null }]); // Réinitialiser les champs
       if (onFormSubmit) {
         onFormSubmit();
       }
@@ -83,6 +80,7 @@ const FormulaireImage = ({ onFormSubmit }) => {
         />
       </div>
 
+      {/* Boucle pour afficher les champs de fichier */}
       {fichiers.map((fichier, index) => (
         <div key={fichier.id} className="mb-3 d-flex align-items-center">
           <input
@@ -114,8 +112,6 @@ const FormulaireImage = ({ onFormSubmit }) => {
 };
 
 export default FormulaireImage;
-
-
 
 
 
