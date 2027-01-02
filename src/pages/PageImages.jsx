@@ -6,24 +6,15 @@ import FormulaireModification from './FormulaireModification';
 export default function PageImages() {
   const [rafraichirListe, setRafraichirListe] = useState(false);
   const [imageAEditer, setImageAEditer] = useState(null);
+  const [scrollApresAjout, setScrollApresAjout] = useState(false);
   const formRef = useRef(null);
   const listeRef = useRef(null);
 
-  const scrollToListe = () => {
-    requestAnimationFrame(() => {
-      listeRef.current?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    });
-  };
-
-  const gererSoumissionFormulaire = ({ scrollVersListe = false } = {}) => {
+  const gererSoumissionFormulaire = ({ scrollVersBas = false } = {}) => {
     setRafraichirListe((prev) => !prev);
     setImageAEditer(null);
-
-    if (scrollVersListe) {
-      scrollToListe();
+    if (scrollVersBas) {
+      setScrollApresAjout(true);
     }
   };
 
@@ -45,11 +36,11 @@ export default function PageImages() {
         {imageAEditer ? (
           <FormulaireModification
             image={imageAEditer}
-            onFormSubmit={() => gererSoumissionFormulaire({ scrollVersListe: false })}
+            onFormSubmit={() => gererSoumissionFormulaire({ scrollVersBas: false })}
           />
         ) : (
           <FormulaireImage
-            onFormSubmit={() => gererSoumissionFormulaire({ scrollVersListe: true })}
+            onFormSubmit={() => gererSoumissionFormulaire({ scrollVersBas: true })}
           />
         )}
       </div>
@@ -60,7 +51,9 @@ export default function PageImages() {
         <ListeImages
           rafraichirListe={rafraichirListe}
           onEditer={onEditer}
-          onImageSupprimee={() => gererSoumissionFormulaire({ scrollVersListe: false })}
+          onImageSupprimee={() => gererSoumissionFormulaire({ scrollVersBas: false })}
+          scrollApresAjout={scrollApresAjout}
+          onScrollApresAjoutDone={() => setScrollApresAjout(false)}
         />
       </div>
     </div>
