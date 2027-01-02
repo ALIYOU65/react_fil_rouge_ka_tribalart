@@ -7,10 +7,24 @@ export default function PageImages() {
   const [rafraichirListe, setRafraichirListe] = useState(false);
   const [imageAEditer, setImageAEditer] = useState(null);
   const formRef = useRef(null);
+  const listeRef = useRef(null);
 
-  const gererSoumissionFormulaire = () => {
-    setRafraichirListe(prev => !prev);
-    setImageAEditer(null); // Réinitialiser l'état pour revenir au formulaire de création
+  const scrollToListe = () => {
+    requestAnimationFrame(() => {
+      listeRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  };
+
+  const gererSoumissionFormulaire = ({ scrollVersListe = false } = {}) => {
+    setRafraichirListe((prev) => !prev);
+    setImageAEditer(null);
+
+    if (scrollVersListe) {
+      scrollToListe();
+    }
   };
 
   const onEditer = (image) => {
@@ -22,31 +36,37 @@ export default function PageImages() {
       });
     });
   };
-  
+
   return (
     <div className="container mt-5 mb-5">
       <h1 className="text-center mb-4">Gestion des images</h1>
-      
+
       <div ref={formRef} style={{ scrollMarginTop: '90px' }}>
         {imageAEditer ? (
-          <FormulaireModification 
-            image={imageAEditer} 
-            onFormSubmit={gererSoumissionFormulaire} 
+          <FormulaireModification
+            image={imageAEditer}
+            onFormSubmit={() => gererSoumissionFormulaire({ scrollVersListe: false })}
           />
         ) : (
-          <FormulaireImage onFormSubmit={gererSoumissionFormulaire} />
+          <FormulaireImage
+            onFormSubmit={() => gererSoumissionFormulaire({ scrollVersListe: true })}
+          />
         )}
       </div>
-      
+
       <hr className="my-5" />
-      <ListeImages 
-        rafraichirListe={rafraichirListe}
-        onEditer={onEditer} 
-        onImageSupprimee={gererSoumissionFormulaire}
-      />
+
+      <div ref={listeRef} style={{ scrollMarginTop: '90px' }}>
+        <ListeImages
+          rafraichirListe={rafraichirListe}
+          onEditer={onEditer}
+          onImageSupprimee={() => gererSoumissionFormulaire({ scrollVersListe: false })}
+        />
+      </div>
     </div>
   );
 }
+
 
 
 
