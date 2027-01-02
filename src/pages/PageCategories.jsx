@@ -19,9 +19,19 @@ export default function PageCategories() {
   };
 
   // Gère la soumission du formulaire ou la suppression pour rafraîchir la liste
-  const gererSoumissionFormulaire = () => {
+  const gererSoumissionFormulaire = (options = {}) => {
+    const { scrollEnBas = false } = options;
     setCategorieAEditer(null); // Cache le formulaire de modification
     setRafraichirListe((prev) => !prev); // Déclenche un rafraîchissement de la liste
+
+    if (scrollEnBas) {
+      setTimeout(() => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth',
+        });
+      }, 250);
+    }
   };
 
   return (
@@ -30,13 +40,13 @@ export default function PageCategories() {
       <div ref={formRef} style={{ scrollMarginTop: '90px' }}>
         <FormulaireCategorie
           categorieAEditer={categorieAEditer}
-          onFormSubmit={gererSoumissionFormulaire}
+          onFormSubmit={() => gererSoumissionFormulaire({ scrollEnBas: true })}
         />
       </div>
       <hr className="my-5" />
       <ListeCategories
         onEditer={gererClicEdition}
-        onCategorieSupprimee={gererSoumissionFormulaire}
+        onCategorieSupprimee={() => gererSoumissionFormulaire({ scrollEnBas: false })}
         rafraichirListe={rafraichirListe}
       />
     </div>

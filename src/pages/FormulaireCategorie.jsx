@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 
-export default function FormulaireCategorie({ categorieAEditer, onFormSubmit }) {
+export default function FormulaireCategorie({ categorieAEditer, onFormSubmit, onCancel }) {
   const [donneesFormulaire, setDonneesFormulaire] = useState({
     nom: '',
   });
@@ -55,7 +55,9 @@ export default function FormulaireCategorie({ categorieAEditer, onFormSubmit }) 
 
   return (
     <div className="container" style={{ maxWidth: "400px" }}>
-      <h2 className="text-center mb-4" style={{ whiteSpace: 'nowrap' }}>{categorieAEditer ? 'Modifier la catégorie' : 'Créer une nouvelle catégorie'}</h2>
+      <h2 className="text-center mb-4" style={{ whiteSpace: 'nowrap' }}>
+        {categorieAEditer ? 'Modifier la catégorie' : 'Créer une nouvelle catégorie'}
+      </h2>
       <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label htmlFor="nom" className="form-label">Nom de la catégorie</label>
@@ -66,11 +68,21 @@ export default function FormulaireCategorie({ categorieAEditer, onFormSubmit }) 
             id="nom"
             className="form-control"
             value={donneesFormulaire.nom}
+            required
           />
         </div>
         <button type="submit" className="btn btn-primary w-100">
           {categorieAEditer ? 'Mettre à jour' : 'Valider'}
         </button>
+        {categorieAEditer && onCancel && (
+          <button
+            type="button"
+            className="btn btn-link w-100 mt-2"
+            onClick={onCancel}
+          >
+            Annuler
+          </button>
+        )}
       </form>
       {message && <p className="text-center mt-3">{message}</p>}
     </div>
