@@ -8,9 +8,19 @@ export default function PagePaniers() {
   const [panierAEditer, setPanierAEditer] = useState(null);
   const formRef = useRef(null);
 
-  const gererSoumissionFormulaire = () => {
+  const gererSoumissionFormulaire = (options = {}) => {
+    const { scrollEnBas = false } = options;
     setRafraichir(prev => !prev);
     setPanierAEditer(null);
+
+    if (scrollEnBas) {
+      setTimeout(() => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth',
+        });
+      }, 250);
+    }
   };
 
   const onEditer = (panier) => {
@@ -35,11 +45,13 @@ export default function PagePaniers() {
         {panierAEditer ? (
           <FormulaireModificationPanier 
             panier={panierAEditer} 
-            onFormSubmit={gererSoumissionFormulaire} 
+            onFormSubmit={() => gererSoumissionFormulaire({ scrollEnBas: true })} 
             onCancel={onAnnulerModification}
           />
         ) : (
-          <FormulairePanier onFormSubmit={gererSoumissionFormulaire} />
+          <FormulairePanier 
+            onFormSubmit={() => gererSoumissionFormulaire({ scrollEnBas: true })} 
+          />
         )}
       </div>
       
