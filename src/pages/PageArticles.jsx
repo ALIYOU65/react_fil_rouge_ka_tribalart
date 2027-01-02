@@ -12,9 +12,19 @@ export default function PageArticles() {
   const [articleAEditer, setArticleAEditer] = useState(null);
   const formRef = useRef(null);
 
-  const gererSoumissionFormulaire = () => {
+  const gererSoumissionFormulaire = (options = {}) => {
+    const { scrollEnBas = false } = options;
     setRafraichirListe(prev => !prev);
     setArticleAEditer(null);
+
+    if (scrollEnBas) {
+      setTimeout(() => {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth',
+        });
+      }, 250);
+    }
   };
 
   const onEditer = (article) => {
@@ -38,10 +48,13 @@ export default function PageArticles() {
             {articleAEditer ? (
               <FormulaireModificationArticle 
                 article={articleAEditer} 
-                onFormSubmit={gererSoumissionFormulaire} 
+                onFormSubmit={() => gererSoumissionFormulaire({ scrollEnBas: true })}
+                onCancel={() => gererSoumissionFormulaire({ scrollEnBas: false })}
               />
             ) : (
-              <FormulaireArticle onFormSubmit={gererSoumissionFormulaire} />
+              <FormulaireArticle 
+                onFormSubmit={() => gererSoumissionFormulaire({ scrollEnBas: true })} 
+              />
             )}
           </>
         ) : (
@@ -55,7 +68,7 @@ export default function PageArticles() {
       <ListeArticles 
         rafraichirListe={rafraichirListe}
         onEditer={onEditer} 
-        onArticleSupprimee={gererSoumissionFormulaire}
+        onArticleSupprimee={() => gererSoumissionFormulaire({ scrollEnBas: false })}
       />
     </div>
   );

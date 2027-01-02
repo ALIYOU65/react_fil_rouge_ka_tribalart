@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const FormulaireModificationArticle = ({ article, onFormSubmit }) => {
+const FormulaireModificationArticle = ({ article, onFormSubmit, onCancel }) => {
   const [nom, setNom] = useState(article.nom);
   const [description, setDescription] = useState(article.description);
   const [prix, setPrix] = useState(article.prix);
@@ -107,7 +107,11 @@ const FormulaireModificationArticle = ({ article, onFormSubmit }) => {
         </select>
       </div>
       <button type="submit" className="btn btn-primary">Mettre à jour l'article</button>
-      <button type="button" className="btn btn-link ms-2" onClick={() => onFormSubmit()}>
+      <button
+        type="button"
+        className="btn btn-link ms-2"
+        onClick={() => (onCancel ? onCancel() : onFormSubmit())}
+      >
         Annuler
       </button>
       {message && <p className="mt-3">{message}</p>}
